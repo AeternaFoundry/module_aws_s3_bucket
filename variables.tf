@@ -87,6 +87,11 @@ Optional:
                 - kms_master_key_id (optional)
                 - sse_algorithm (required)
             - bucket_key_enabled (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
     - versioning (block):
         - enabled (optional)
         - mfa_delete (optional)
@@ -205,6 +210,12 @@ EOT
         })
         bucket_key_enabled = optional(bool)
       })
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
     versioning = optional(object({
       enabled    = optional(bool)

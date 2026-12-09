@@ -174,6 +174,16 @@ resource "aws_s3_bucket" "s3_buckets" {
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "versioning" {
     for_each = each.value.versioning != null ? [each.value.versioning] : []
     content {
